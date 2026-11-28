@@ -23,12 +23,12 @@ const inter = Inter({
 const docNames = clinicConfig.professionals.map(p => p.name).join(' e ');
 
 export const metadata: Metadata = {
-  title: `${docNames} | ${clinicConfig.name} - Clínica Odontológica em Fortaleza`,
-  description: `Clínica odontológica geral em Messejana, Fortaleza. Atendimento humanizado para adultos e crianças, com cuidado especializado para pacientes com TEA.`,
-  keywords: ["dentista fortaleza", "clínica odontológica messejana", "atendimento TEA fortaleza", "odontologia geral", "VS Odontologia", docNames],
+  title: "VS Odontologia | Clínica Geral em Messejana, Fortaleza",
+  description: `Clínica odontológica geral em Messejana, Fortaleza. Atendimento humanizado para adultos e crianças, com cuidado especializado para pacientes com TEA. Dra. Valessa Sabino e Dra. Vanessa Fernandes.`,
+  keywords: ["dentista fortaleza", "clínica odontológica messejana", "atendimento TEA fortaleza", "odontologia geral", "VS Odontologia", "Dra. Valessa Sabino", "Dra. Vanessa Fernandes"],
   authors: clinicConfig.professionals.map(p => ({ name: p.name })),
   openGraph: {
-    title: `${clinicConfig.name} | Odontologia Humanizada`,
+    title: "VS Odontologia | Clínica Geral Humanizada",
     description: `Cuidar do seu sorriso é o nosso compromisso. Atendimento geral para adultos e crianças em Fortaleza - CE.`,
     locale: "pt_BR",
     type: "website",

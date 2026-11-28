@@ -1,50 +1,49 @@
-import { Stethoscope, ShieldCheck, Sparkles, ClipboardList, HeartPulse, Brain, CheckCircle2 } from 'lucide-react';
+import { Heart, Shield, Sparkles, Stethoscope, Baby, Brain, User, Smile } from 'lucide-react';
 import { clinicConfig } from '@/config/clinic';
 
-// Mapeamento inteligente de ícones baseado no nome do serviço
-const getIcon = (serviceName: string) => {
-  const name = serviceName.toLowerCase();
-  if (name.includes('primeira consulta')) return Stethoscope;
-  if (name.includes('prevenção')) return ShieldCheck;
-  if (name.includes('higiene')) return Sparkles;
-  if (name.includes('cáries')) return ClipboardList;
-  if (name.includes('ansiedade') || name.includes('medo')) return HeartPulse;
-  if (name.includes('tea')) return Brain;
-  return CheckCircle2; // Fallback
-};
+const serviceIcons = [
+  Stethoscope,
+  Sparkles,
+  Smile,
+  Sparkles,
+  Shield,
+  Heart,
+  Baby,
+  Brain
+];
 
 export default function Services() {
   return (
-    <section id="especialidades" className="py-20 bg-azul-claro/30">
+    <section id="especialidades" className="py-20 bg-white">
       <div className="container-custom">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block px-4 py-1.5 bg-white text-azul-profundo text-sm font-semibold rounded-full border border-azul-pastel mb-4">
+          <span className="inline-block px-4 py-1.5 bg-azul-claro/60 text-azul-profundo text-sm font-semibold rounded-full border border-azul-pastel mb-4">
             Nossos Serviços
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-azul-profundo mb-4">
-            Cuidado completo para o sorriso do seu filho
+            Cuidado completo para toda a família
           </h2>
           <p className="text-cinza-azulado text-lg">
-            Oferecemos uma gama de procedimentos odontopediátricos, sempre com foco na prevenção e no conforto da criança.
+            Oferecemos atendimento odontológico geral e humanizado, com tratamentos para adultos e crianças, sempre focados na prevenção e no bem-estar de cada paciente.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {clinicConfig.services.map((service, index) => {
-            const Icon = getIcon(service);
+            const Icon = serviceIcons[index % serviceIcons.length];
             return (
               <div 
                 key={index} 
-                className="bg-white p-6 rounded-2xl shadow-sm border border-azul-claro/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                className="bg-azul-claro/20 p-6 rounded-2xl border border-azul-pastel/30 hover:border-azul-medio/50 transition-all hover:shadow-md group"
               >
-                <div className="w-12 h-12 bg-dourado-claro/30 rounded-full flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
                   <Icon className="w-6 h-6 text-azul-profundo" />
                 </div>
-                <h3 className="font-display text-lg font-semibold text-azul-profundo mb-2">
+                <h3 className="font-display font-semibold text-azul-profundo mb-2">
                   {service}
                 </h3>
                 <p className="text-cinza-azulado text-sm leading-relaxed">
-                  Procedimento realizado com técnicas modernas e materiais de alta qualidade, priorizando sempre o bem-estar do paciente.
+                  Atendimento personalizado e acolhedor, respeitando o tempo e as necessidades de cada paciente.
                 </p>
               </div>
             );

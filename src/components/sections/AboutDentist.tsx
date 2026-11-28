@@ -23,7 +23,6 @@ export default function AboutDentist() {
               key={index} 
               className="bg-white rounded-3xl shadow-sm border border-azul-claro/50 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start text-center sm:text-left transition-transform hover:-translate-y-1 duration-300"
             >
-              {/* Foto com tamanho médio */}
               <div className="relative w-40 h-40 sm:w-52 sm:h-52 flex-shrink-0 rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-azul-pastel/30">
                 <Image
                   src={prof.imageAbout}
@@ -34,7 +33,6 @@ export default function AboutDentist() {
                 />
               </div>
 
-              {/* Conteúdo do Card à direita */}
               <div className="flex-1 flex flex-col justify-center">
                 <h3 className="font-display text-2xl sm:text-3xl font-bold text-azul-profundo mb-1">
                   {prof.name}

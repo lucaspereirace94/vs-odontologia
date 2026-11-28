@@ -23,13 +23,13 @@ const inter = Inter({
 const docNames = clinicConfig.professionals.map(p => p.name).join(' e ');
 
 export const metadata: Metadata = {
-  title: `${docNames} | ${clinicConfig.name} - Odontopediatria em Fortaleza`,
-  description: `Atendimento odontopediátrico humanizado e especializado em crianças com TEA em Messejana, Fortaleza. Cuidado, acolhimento e respeito ao tempo de cada criança.`,
-  keywords: ["odontopediatra fortaleza", "dentista infantil messejana", "atendimento TEA fortaleza", "VS Odontologia", docNames],
+  title: `${docNames} | ${clinicConfig.name} - Clínica Odontológica em Fortaleza`,
+  description: `Clínica odontológica geral em Messejana, Fortaleza. Atendimento humanizado para adultos e crianças, com cuidado especializado para pacientes com TEA.`,
+  keywords: ["dentista fortaleza", "clínica odontológica messejana", "atendimento TEA fortaleza", "odontologia geral", "VS Odontologia", docNames],
   authors: clinicConfig.professionals.map(p => ({ name: p.name })),
   openGraph: {
-    title: `${clinicConfig.name} | Odontopediatria Humanizada`,
-    description: `Cuidar do sorriso infantil começa com acolhimento. Atendimento especializado em Fortaleza - CE.`,
+    title: `${clinicConfig.name} | Odontologia Humanizada`,
+    description: `Cuidar do seu sorriso é o nosso compromisso. Atendimento geral para adultos e crianças em Fortaleza - CE.`,
     locale: "pt_BR",
     type: "website",
   },
@@ -39,7 +39,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Dentist",
   "name": clinicConfig.name,
-  "image": "https://vsodontologia.com.br/brand/logo.svg",
+  "image": "https://vsodontologia.com.br/brand/logo.png",
   "telephone": clinicConfig.contact.whatsappDisplay,
   "email": clinicConfig.contact.email,
   "address": {

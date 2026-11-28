@@ -3,45 +3,39 @@ import Image from 'next/image';
 const galleryImages = [
   {
     id: 1,
-    title: "Venha nos visitar",
-    description: "VS Odontologia",
-    placeholder: "public/images/fachada.webp",
-    aspect: "aspect-square"
+    title: "Fachada da Clínica",
+    description: "Entrada acolhedora da VS Odontologia em Messejana",
+    src: "/images/fachada.webp",
   },
   {
     id: 2,
     title: "Recepção",
-    description: "Ambiente confortável para espera",
-    placeholder: "public/images/recepcao.webp",
-    aspect: "aspect-square"
+    description: "Ambiente confortável para espera das famílias",
+    src: "/images/recepcao.webp",
   },
   {
     id: 3,
     title: "Consultório Odontológico",
     description: "Equipamentos modernos e higienizados",
-    placeholder: "public/images/consultorio-02.webp",
-    aspect: "aspect-square"
+    src: "/images/consultorio-01.webp",
   },
   {
     id: 4,
     title: "Ambiente Infantil",
     description: "Espaço lúdico e acolhedor para crianças",
-    placeholder: "public/images/ambiente-infantil.webp",
-    aspect: "aspect-square"
+    src: "/images/ambiente-infantil.webp",
   },
   {
     id: 5,
     title: "Detalhes da Decoração",
-    description: "Cuidado em cada elemento",
-    placeholder: "public/images/detalhes.webp",
-    aspect: "aspect-square"
+    description: "Cuidado em cada elemento do espaço",
+    src: "/images/detalhes.webp",
   },
   {
     id: 6,
     title: "Estrutura Completa",
     description: "Consultório preparado para atendimento humanizado",
-    placeholder: "public/images/consultorio-01.webp",
-    aspect: "aspect-square"
+    src: "/images/consultorio-02.webp",
   }
 ];
 
@@ -65,30 +59,30 @@ export default function Gallery() {
           {galleryImages.map((image) => (
             <div 
               key={image.id} 
-              className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-white border border-azul-claro/50"
+              className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-azul-profundo/5"
             >
-              <div className={`relative ${image.aspect} bg-gradient-to-br from-azul-claro/40 to-azul-pastel/30 flex items-center justify-center`}>
-                <div className="text-center p-6">
-                  <p className="font-display text-lg font-semibold text-azul-profundo mb-2">{image.title}</p>
-                  <p className="text-xs text-cinza-azulado">
-                    Substitua por:<br/>
-                    <code className="bg-white/60 px-2 py-1 rounded mt-1 inline-block">{image.placeholder}</code>
+              {/* Container com altura fixa uniforme - todas as fotos terão o mesmo tamanho */}
+              <div className="relative h-64 sm:h-72 w-full">
+                <Image
+                  src={image.src}
+                  alt={image.description}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                
+                {/* Gradiente escuro permanente na parte inferior */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-azul-profundo via-azul-profundo/80 to-transparent p-4 pt-12">
+                  <p className="text-white font-semibold text-sm drop-shadow-md">
+                    {image.title}
+                  </p>
+                  <p className="text-white/90 text-xs mt-1 drop-shadow-md">
+                    {image.description}
                   </p>
                 </div>
 
-                 Quando tiver a imagem real, descomente o bloco abaixo e apague o placeholder acima:
-                <Image
-                  src={image.placeholder.replace('public', '')}
-                  alt={image.description}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                
-              </div>
-              
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-azul-profundo/80 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <p className="text-white font-semibold text-sm">{image.title}</p>
-                <p className="text-white/90 text-xs">{image.description}</p>
+                {/* Overlay dourado sutil no hover */}
+                <div className="absolute inset-0 bg-dourado-suave/0 group-hover:bg-dourado-suave/10 transition-colors duration-300 pointer-events-none" />
               </div>
             </div>
           ))}

@@ -17,11 +17,13 @@ const inter = Inter({
   weight: ["300", "400", "500", "600"]
 });
 
+const docNames = clinicConfig.professionals.map(p => p.name).join(' e ');
+
 export const metadata: Metadata = {
-  title: `${clinicConfig.professional.name} | ${clinicConfig.name} - Odontopediatria em Fortaleza`,
-  description: `Atendimento odontopediátrico humanizado e especializado em crianças com TEA em Messejana, Fortaleza. Cuidado, acolhimento e respeito ao tempo de cada criança com a ${clinicConfig.professional.name}.`,
-  keywords: ["odontopediatra fortaleza", "dentista infantil messejana", "atendimento TEA fortaleza", "VS Odontologia", clinicConfig.professional.name],
-  authors: [{ name: clinicConfig.professional.name }],
+  title: `${docNames} | ${clinicConfig.name} - Odontopediatria em Fortaleza`,
+  description: `Atendimento odontopediátrico humanizado e especializado em crianças com TEA em Messejana, Fortaleza. Cuidado, acolhimento e respeito ao tempo de cada criança.`,
+  keywords: ["odontopediatra fortaleza", "dentista infantil messejana", "atendimento TEA fortaleza", "VS Odontologia", docNames],
+  authors: clinicConfig.professionals.map(p => ({ name: p.name })),
   openGraph: {
     title: `${clinicConfig.name} | Odontopediatria Humanizada`,
     description: `Cuidar do sorriso infantil começa com acolhimento. Atendimento especializado em Fortaleza - CE.`,

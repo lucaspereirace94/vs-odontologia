@@ -42,25 +42,16 @@ export default function TeaSection() {
             </ul>
           </div>
 
-          {/* Coluna de Imagem (Placeholder) */}
+          {/* Coluna de Imagem (FOTO REAL) */}
           <div className="relative">
-            <div className="relative aspect-square rounded-3xl overflow-hidden shadow-xl shadow-azul-profundo/5 border-4 border-white bg-azul-claro/30 flex items-center justify-center">
-              <div className="text-center p-8">
-                <p className="font-display text-xl font-semibold text-azul-profundo mb-2">Ambiente de Acolhimento</p>
-                <p className="text-sm text-cinza-azulado">
-                  Substitua este bloco pela imagem:<br/>
-                  <code className="bg-white/60 px-2 py-1 rounded mt-2 inline-block text-xs">public/images/tea-ambiente.webp</code>
-                </p>
-              </div>
-              
-              Quando tiver a imagem real, descomente o bloco abaixo e apague o placeholder acima:
+            <div className="relative aspect-square rounded-3xl overflow-hidden shadow-xl shadow-azul-profundo/5 border-4 border-white">
               <Image
                 src="/images/tea-ambiente.webp"
-                alt="Ambiente adaptado e acolhedor para atendimento de crianças com TEA"
+                alt="Ambiente adaptado e acolhedor para atendimento de crianças com TEA na VS Odontologia"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              
             </div>
             <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-dourado-claro/40 rounded-full -z-10" />
             <div className="absolute -top-4 -left-4 w-32 h-32 border-4 border-azul-pastel/40 rounded-2xl -z-10" />

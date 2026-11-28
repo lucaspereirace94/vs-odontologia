@@ -1,12 +1,29 @@
 export const clinicConfig = {
   name: "VS Odontologia",
-  professional: {
-    name: "Dra. Valessa Sabino",
-    cro: "CRO-CE 16284",
-    title: "Odontopediatra",
-  },
+  
+  // Array de profissionais da clínica
+  professionals: [
+    {
+      name: "Dra. Valessa Sabino",
+      cro: "CRO-CE 16284",
+      title: "Odontopediatra",
+      whatsappNumber: "5585998297330",
+      image: "/images/dentista-valessa.webp", // Foto usada no Hero
+      imageAbout: "/images/dentista-valessa2.webp", // Foto usada na seção Sobre
+      bio: "Com uma trajetória dedicada à saúde bucal infantil, a Dra. Valessa acredita que o consultório deve ser um espaço de construção de confiança. Sua abordagem une conhecimento técnico a uma profunda sensibilidade humana, especialmente no cuidado com crianças no espectro autista."
+    },
+    {
+      name: "Dra. Vanessa Fernandes",
+      cro: "CRO-CE 18772",
+      title: "Odontopediatra",
+      whatsappNumber: "5585992160117",
+      image: "/images/dentista-vanessa.webp", // Foto usada no Hero
+      imageAbout: "/images/dentista-vanessa2.webp", // Foto usada na seção Sobre
+      bio: "A Dra. Vanessa traz um olhar atento e acolhedor para a odontopediatria. Focada no desenvolvimento saudável e na prevenção, ela garante que cada criança se sinta segura e confortável, transformando a experiência odontológica em um momento positivo e sem traumas."
+    }
+  ],
+
   contact: {
-    // Número formatado para API do WhatsApp (55 + DDD + Número, sem espaços ou traços)
     whatsappNumber: "5585998297330",
     whatsappDisplay: "(85) 99829-7330",
     email: "valessa.sabino@vsodontologia.com.br",
@@ -24,7 +41,6 @@ export const clinicConfig = {
     saturday: "Sábado, das 08h às 14h",
     sunday: "Domingo: Fechado",
   },
-  // Valores padrão para MVP (podem ser ajustados conforme sua resposta pendente)
   services: [
     "Primeira consulta odontopediátrica",
     "Prevenção e acompanhamento",
@@ -34,6 +50,6 @@ export const clinicConfig = {
     "Atendimento especializado para crianças com TEA",
   ],
   social: {
-    instagram: "https://instagram.com/vsodontologia", // Ajustar quando tiver o link real
+    instagram: "https://www.instagram.com/consultoriovsodontologia",
   },
 };

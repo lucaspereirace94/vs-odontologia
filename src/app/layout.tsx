@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 import { clinicConfig } from "@/config/clinic";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 
 const outfit = Outfit({ 
   subsets: ["latin"],
@@ -72,7 +75,10 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${outfit.variable} ${inter.variable}`}>
       <body className="font-sans antialiased text-[var(--color-azul-profundo)] bg-[var(--color-off-white)]">
+        <Header />
         {children}
+        <Footer />
+        <WhatsAppButton />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
